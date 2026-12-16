@@ -11,3 +11,4 @@ import Cichon.Inverse
 import Cichon.Sections
 import Cichon.Geometry
 import Cichon.Transport
+import Cichon.NormalizationScaled
