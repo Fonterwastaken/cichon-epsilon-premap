@@ -12,3 +12,4 @@ import Cichon.Sections
 import Cichon.Geometry
 import Cichon.Transport
 import Cichon.NormalizationScaled
+import Cichon.SplitApprox
