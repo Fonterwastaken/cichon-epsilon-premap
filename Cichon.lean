@@ -13,3 +13,5 @@ import Cichon.Geometry
 import Cichon.Transport
 import Cichon.NormalizationScaled
 import Cichon.SplitApprox
+import Cichon.Scalar
+import Cichon.Final
