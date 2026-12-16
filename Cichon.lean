@@ -9,3 +9,5 @@ import Cichon.Target
 import Cichon.IntervalAmalgamation
 import Cichon.Inverse
 import Cichon.Sections
+import Cichon.Geometry
+import Cichon.Transport
