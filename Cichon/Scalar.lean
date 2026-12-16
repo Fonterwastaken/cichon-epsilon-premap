@@ -101,7 +101,7 @@ theorem scalar_approximation (S : System I) [CompactSpace S.Limit]
   rw [clampI_of_mem _ (hH _)] at h2
   have h3 : |(p.val (z.val m):ℝ) - (p'.val (z.val m):ℝ)| < η/4 := by
     change dist (p.val (z.val m)) (p'.val (z.val m)) < η/4
-    exact lt_of_le_of_lt (ContinuousMap.dist_apply_le_dist _ _ _) hp'd
+    exact lt_of_le_of_lt (ContinuousMap.dist_apply_le_dist (z.val m)) hp'd
   change |H (F z) - (p'.val (z.val m):ℝ)| < η
   obtain ⟨ha,hb⟩ := abs_lt.mp h1
   obtain ⟨hd,hf⟩ := abs_le.mp h2
