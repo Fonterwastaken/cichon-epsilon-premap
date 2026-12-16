@@ -35,6 +35,9 @@ theorem splitMap_surjective {I : Type u} [TopologicalSpace I]
 theorem splitMap_dense_seed (I : Type u) [TopologicalSpace I]
     [SecondCountableTopology I] [LocallyCompactSpace I] :
     ∃ D : Set (SplitMap I), D.Countable ∧ Dense D := by
+  letI : SecondCountableTopology C(I,I) := ContinuousMap.instSecondCountableTopology
+  letI : SecondCountableTopology (SplitMap I) :=
+    TopologicalSpace.Subtype.secondCountableTopology _
   exact TopologicalSpace.exists_countable_dense (SplitMap I)
 noncomputable def familySubmonoid {M : Type u} [Monoid M]
     (A : Amalgamation M) (D : Set M) : Submonoid M where
