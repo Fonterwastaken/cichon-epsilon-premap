@@ -1,6 +1,6 @@
 import Mathlib
 namespace CichonR45
-def ramp (a b t : ℝ) : ℝ := max 0 (min 1 ((t-a)/(b-a)))
+noncomputable def ramp (a b t : ℝ) : ℝ := max 0 (min 1 ((t-a)/(b-a)))
 theorem ramp_mem (a b t : ℝ) : 0 ≤ ramp a b t ∧ ramp a b t ≤ 1 := by
   unfold ramp
   constructor
