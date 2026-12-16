@@ -1,0 +1,56 @@
+name: Exact upstream statements
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Cichon/**'
+      - 'Cichon.lean'
+      - 'upstream/**'
+      - '.github/workflows/upstream.yml'
+permissions:
+  contents: read
+concurrency:
+  group: upstream-proof-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-statement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DRMacIver/topology-by-example
+          ref: 876cd3a371541e68bfd49dc624e1744d39abf647
+          path: upstream-checkout
+          persist-credentials: false
+      - name: Install Lean for the pinned upstream tree
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Stage proof in upstream package
+        run: |
+          cp -r Cichon upstream-checkout/lean/
+          cp Cichon.lean upstream-checkout/lean/
+          cp upstream/LewisAdapter.lean upstream-checkout/lean/
+          printf '\n[[lean_lib]]\nname = "Cichon"\n' >> upstream-checkout/lean/lakefile.toml
+      - name: Fetch pinned dependency cache
+        working-directory: upstream-checkout/lean
+        run: |
+          lean --version
+          lake exe cache get
+      - name: Build only the requested upstream module and local proof
+        working-directory: upstream-checkout/lean
+        run: lake build Cichon +TopologyByExample.OpenProblems.Opit2Ch18To37
+      - name: Check literal problem statement and kernel dependencies
+        working-directory: upstream-checkout/lean
+        run: |
+          set -o pipefail
+          lake env lean LewisAdapter.lean | tee upstream-proof.log
+          python3 ../../upstream/check_axioms.py upstream-proof.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-upstream-axiom-report
+          path: upstream-checkout/lean/upstream-proof.log
+          if-no-files-found: warn

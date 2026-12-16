@@ -2,23 +2,26 @@ import TopologyByExample.OpenProblems.Opit2Ch18To37
 import Cichon.PublicationBridge
 
 /-!
-Integration draft for Topology by Example, whose current Lean toolchain differs
-from the core repository. This module is not imported by the core build.
-Copy the Cichon modules into the compatible upstream Lake package, then check
-this file against the actual upstream problem and audit its dependencies.
+Direct bridge to the actual upstream problem, pinned by upstream/UPSTREAM.md.
+This is checked separately from the Lean 4.34.1 core.
 -/
 open TopologyByExample
 open TopologyByExample.OpenProblems
 
+theorem pseudoArc_hereditaryNesting :
+    CichonR45.HereditaryNesting PseudoArcConstruction.Space := by
+  intro A B hAc hA hBc hB hAB
+  exact PseudoArcConstruction.hasNestedSubcontinua A B hAc hA.isPreconnected
+    hBc hB.isPreconnected hAB
+
 theorem lewis_epsilon_premap_counterexample :
     ¬ Opit2Ch18To37.LewisEpsilonPremapCharacterizesPseudoArc := by
-  have hP : CichonR45.HereditaryNesting PseudoArcConstruction.Space := by
-    intro A B hAc hA hBc hB hAB
-    exact PseudoArcConstruction.hasNestedSubcontinua A B hAc hA.isPreconnected
-      hBc hB.isPreconnected hAB
-  have h := CichonR45.lewis_characterization_false hP
-  simpa only [CichonR45.LewisCharacterization,CichonR45.MetricContinuum,
-    CichonR45.TopologicalPremap,Opit2Ch18To37.LewisEpsilonPremapCharacterizesPseudoArc,
-    IsMetricContinuum,IsContinuum] using h
+  change ¬ CichonR45.LewisCharacterization PseudoArcConstruction.Space
+  exact CichonR45.lewis_characterization_false pseudoArc_hereditaryNesting
+
+theorem cichon_exact_diameter_counterexample :
+    ¬ CichonR45.CichonCharacterization PseudoArcConstruction.Space :=
+  CichonR45.cichon_characterization_false pseudoArc_hereditaryNesting
 
 #print axioms lewis_epsilon_premap_counterexample
+#print axioms cichon_exact_diameter_counterexample

@@ -12,6 +12,12 @@ Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski
 - [Publication bridge](Cichon/PublicationBridge.lean) — metric/topological target and diameter conversions.
 - [Upstream adapter](upstream/LewisAdapter.lean) — uncompiled draft targeting the exact Topology by Example declaration; its toolchain differs.
 
+## R52 review and exact statement checks
+- [Adversarial review record](REVIEW_R52.md) — proof obligations and external falsification prompts.
+- [Unsent review invitation](REVIEW_REQUEST.md) — clearly labeled candidate result.
+- [Pinned upstream integration](upstream/UPSTREAM.md) — checks the original Lewis declaration using the upstream pseudo-arc, with a separate workflow.
+- PublicationBridge now includes the literal strict-diameter Cichon characterization.
+
 ## Reproduce
 Lean/Mathlib v4.34.1.
 ```sh
