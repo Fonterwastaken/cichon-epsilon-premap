@@ -9,6 +9,9 @@ example : CichonR45.Counterexample := CichonR45.counterexample
 example := CichonR45.cichon_counterexample
 #print axioms CichonR45.counterexample
 #print axioms CichonR45.cichon_counterexample
+#print axioms CichonR45.topologicalPremap_of_metric
+#print axioms CichonR45.likeness_uniform_diameter
+#print axioms CichonR45.lewis_characterization_false
 LEAN
 lake env lean "$tmp" | tee "$log"
 python3 - "$log" <<'PY'
@@ -17,7 +20,7 @@ s=open(sys.argv[1]).read()
 if 'sorry' in s.lower() or 'warning:' in s.lower():
     raise SystemExit('Non-clean release elaboration')
 allowed={'propext','Classical.choice','Quot.sound'}
-for name in ['CichonR45.counterexample','CichonR45.cichon_counterexample']:
+for name in ["CichonR45.counterexample","CichonR45.cichon_counterexample","CichonR45.topologicalPremap_of_metric","CichonR45.likeness_uniform_diameter","CichonR45.lewis_characterization_false"]:
     lines=[line for line in s.splitlines() if name in line]
     if len(lines)!=1:
         raise SystemExit('Missing or ambiguous axiom report for '+name)

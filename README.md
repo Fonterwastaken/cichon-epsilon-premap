@@ -1,16 +1,19 @@
-# Cichon epsilon-premap
-Candidate counterexample to Cichon Problem 16 and Lewis Question 13. Research in progress; not a certified solution.
+# Split-interval epsilon-premap continuum
 
-## Current formalization
-* Universal split-interval family, amalgamation, cofinal inverse-limit homeomorphisms, compactness, connectedness and real-function normalization have passed Lean separately (see workflow runs 7 and 11).
-* Scalar approximation uses bounded Tietze extension to repair a map on an embedded interval into a split map, followed by approximation in the countable dense family.
-* `Cichon/Final.lean` assembles an unconditional existence theorem, and `Cichon/Consequences.lean` states the weaker likeness property and excludes hereditary nesting.
-* These final declarations are **pending successful kernel checking**. Do not treat source code, finite tests or separately compiled lemmas as a certified counterexample. An independent check of the exact literature statement and a fully formalized bridge to a specific construction of the pseudo-arc are also desirable before publication.
+Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski Problem 16 and Lewis Question 13.
 
-Classical proof: Proof_R45.md. Earlier audit: AUDIT_R45.md.
-Lean / Mathlib: v4.34.1.
+**Status:** Not yet certified as a complete solution. The most recent completed core run (17) confirmed the universal inverse-system construction, scalar normalization on an interval, the Tietze repair and exact coordinate transport, but stopped in Scalar.lean. Run 20 checks a patch using the explicit countable-product metric and compact uniform-continuity API. Check the actual latest Actions result, not this status note.
+
+## Manuscript and verification
+- [Review manuscript](MANUSCRIPT_R51.md) — full classical candidate proof and bounded Tietze variant.
+- [Statement and literature audit](PUBLICATION_AUDIT_R51.md) — original questions, related literature, limitations.
+- [Formal proof](Cichon/Final.lean) — intended unconditional existence result.
+- [Consequences](Cichon/Consequences.lean) — likeness and non-nesting.
+- [Publication bridge](Cichon/PublicationBridge.lean) — metric/topological target and diameter conversions.
+- [Upstream adapter](upstream/LewisAdapter.lean) — uncompiled draft targeting the exact Topology by Example declaration; its toolchain differs.
 
 ## Reproduce
+Lean/Mathlib v4.34.1.
 ```sh
 lake update
 lake exe cache get
@@ -18,4 +21,4 @@ lake build
 python3 tests/verify_pl.py
 bash scripts/check_release.sh
 ```
-The release gate requires both final declarations and checks the transitive kernel axioms against the standard Lean allowlist. It must not be bypassed.
+The release script checks both unconditional existence results and publication bridge dependencies against the standard kernel axiom allowlist. It must not be bypassed. The code and manuscript still need independent mathematical review and priority verification. AI assistance was used extensively to develop the argument and Lean code; the human author must review and confirm authorship/disclosure before submission.
