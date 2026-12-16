@@ -25,8 +25,7 @@ theorem strictMono_ge_id {a : ℕ → ℕ} (h : StrictMono a) : ∀ i, i ≤ a i
   induction i with
   | zero => omega
   | succ i ih =>
-    have hh := h (Nat.lt_succ_self i)
-    omega
+    exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (h (Nat.lt_succ_self i)))
 
 theorem exact_interval_transport (B : ℕ → ℕ → C)
     (hd : ∀ i, B i i = 1)
