@@ -4,8 +4,10 @@ import Cichon.Transport
 namespace CichonR45
 open Set TopologicalSpace
 
-noncomputable instance (S : System I) : MetricSpace S.Limit :=
-  metrizableSpaceMetric S.Limit
+noncomputable instance (S : System I) : MetricSpace S.Limit := by
+  letI : MetricSpace (ℕ → I) := PiCountable.metricSpace
+  change MetricSpace {x : ℕ → I // ∀ i j, i ≤ j → x i = S.B i j (x j)}
+  infer_instance
 
 def System.realCoord (S : System I) (n : ℕ) (x : S.Limit) : ℝ := x.val n
 
@@ -26,7 +28,7 @@ theorem System.uniform_section (S : System I) [CompactSpace S.Limit]
     (s : ℕ → I → I) (hs : ∀ n t, S.B n (n+1) (s n t) = t)
     (F : C(S.Limit,ℝ)) (η : ℝ) (hη : 0 < η) (l : ℕ) :
     ∃ m ≥ l, ∀ x : S.Limit, |F (S.section s hs m (x.val m)) - F x| < η := by
-  obtain ⟨δ,hδ,hU⟩ := Metric.uniformContinuous_iff.mp F.continuous.uniformContinuous η hη
+  obtain ⟨δ,hδ,hU⟩ := F.uniform_continuity η hη
   obtain ⟨N,r,hr,hN⟩ := S.control δ hδ
   let m := max l N
   refine ⟨m,le_max_left _ _,?_⟩
