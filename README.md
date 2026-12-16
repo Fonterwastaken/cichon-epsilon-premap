@@ -12,6 +12,11 @@ Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski
 - [Publication bridge](Cichon/PublicationBridge.lean) — metric/topological target and diameter conversions.
 - [Upstream adapter](upstream/LewisAdapter.lean) — uncompiled draft targeting the exact Topology by Example declaration; its toolchain differs.
 
+## R56 manuscript and review preparation
+- [Revised manuscript](MANUSCRIPT_R56.md) — inductive normalization, Tietze repair and direct indecomposability check.
+- [Review targets and release requirements](REVIEW_TARGETS_R56.md).
+- Certification remains on the same R52 proof code; this documentation-only update does not restart queued/running proof jobs.
+
 ## R52 review and exact statement checks
 - [Adversarial review record](REVIEW_R52.md) — proof obligations and external falsification prompts.
 - [Unsent review invitation](REVIEW_REQUEST.md) — clearly labeled candidate result.
