@@ -7,3 +7,5 @@ import Cichon.Closure
 import Cichon.Split
 import Cichon.Target
 import Cichon.IntervalAmalgamation
+import Cichon.Inverse
+import Cichon.Sections
