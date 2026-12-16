@@ -36,7 +36,8 @@ theorem System.connected_limit [TopologicalSpace J] [ConnectedSpace J]
     exact Eventually.of_forall (fun m => mem_iUnion.mpr ⟨m, ⟨x.val m, rfl⟩⟩)
   have hconn := hp.closure
   rw [hd] at hconn
-  exact ⟨⟨S.section s hs 0 t⟩, ⟨hconn⟩⟩
+  apply connectedSpace_iff_univ.mpr
+  exact ⟨⟨S.section s hs 0 t, Set.mem_univ _⟩, hconn⟩
 
 /-- Compactness eliminates the need to calculate a particular product metric. -/
 theorem coordinate_control_of_compact {X : Type u} [MetricSpace X] [CompactSpace X]
