@@ -16,3 +16,4 @@ import Cichon.SplitApprox
 import Cichon.Scalar
 import Cichon.Final
 import Cichon.Consequences
+import Cichon.PublicationBridge
