@@ -22,7 +22,7 @@ theorem exists_ramp_cut (r : ℝ → ℝ) (hr : Continuous r)
       (∀ x ∈ Set.Icc c b, β ≤ r x) := by
   obtain ⟨μ, hμ, htail⟩ :=
     isCompact_Icc.exists_forall_le' (f := r) hr.continuousOn
-      (fun x hx : x ∈ Set.Icc c b => hpos x ⟨lt_of_lt_of_le hac hx.1, hx.2⟩)
+      (fun x (hx : x ∈ Set.Icc c b) => hpos x ⟨lt_of_lt_of_le hac hx.1, hx.2⟩)
   let α := (2*r a + μ)/3
   let β := (r a + 2*μ)/3
   have haα : r a < α := by dsimp [α]; linarith
@@ -92,14 +92,18 @@ theorem exists_ramp_sum (r : ℝ → ℝ) (hr : Continuous r)
       have hh' := ramp_mem u c x
       push_cast
       constructor <;> linarith [hh.1, hh.2, hh'.1, hh'.2]
-    · rw [hHa, ramp_zero hαβ haα.le, add_zero]
-    · rw [hLa, ramp_zero huc hau.le, add_zero]
+    · change H (r a) + ramp α β (r a) = 0
+      rw [hHa, ramp_zero hαβ haα.le, add_zero]
+    · change L a + ramp u c a = 0
+      rw [hLa, ramp_zero huc hau.le, add_zero]
     · intro x hx
       obtain ⟨hh, hl⟩ := hs x ⟨huc.le.trans hx.1, hx.2⟩
+      change H (r x) + ramp α β (r x) = (↑(n+1) : ℝ) ∧
+        L x + ramp u c x = (↑(n+1) : ℝ)
       rw [hh, hl, ramp_one hαβ (htail x hx), ramp_one huc hx.1]
-      push_cast
-      exact ⟨rfl, rfl⟩
+      simp
     · intro x hx
+      change |H (r x) + ramp α β (r x) - (L x + ramp u c x)| ≤ 1
       by_cases hxu : x ≤ u
       · rw [ramp_zero hαβ (hinitial x ⟨hx.1, hxu⟩),
           ramp_zero huc hxu, add_zero, add_zero]
