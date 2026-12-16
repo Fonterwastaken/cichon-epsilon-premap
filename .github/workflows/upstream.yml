@@ -33,6 +33,7 @@ jobs:
           cp -r Cichon upstream-checkout/lean/
           cp Cichon.lean upstream-checkout/lean/
           cp upstream/LewisAdapter.lean upstream-checkout/lean/
+          python3 upstream/port.py upstream-checkout/lean
           printf '\n[[lean_lib]]\nname = "Cichon"\n' >> upstream-checkout/lean/lakefile.toml
       - name: Fetch pinned dependency cache
         working-directory: upstream-checkout/lean

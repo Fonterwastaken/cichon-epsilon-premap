@@ -1,6 +1,6 @@
 # A split-interval inverse limit with the epsilon-premap property
 
-R56 review draft, 16 December 2026. **Classical candidate proof; not independently refereed and not fully machine-checked.** The normalization below now follows the exact ramp induction used in the formalization; scalar repair uses bounded Tietze extension. R45 replaces the rational polygon category of R44 by a countable dense submonoid of split continuous self-maps. The aim is to simplify formalization without weakening the statement.
+R56 review draft, 16 December 2026. **Core theorem machine-checked in Lean 4.34.1 (Actions run 22); independent review and exact upstream integration pending.** The normalization below now follows the exact ramp induction used in the formalization; scalar repair uses bounded Tietze extension. R45 replaces the rational polygon category of R44 by a countable dense submonoid of split continuous self-maps. The aim is to simplify formalization without weakening the statement.
 
 ## Theorem (proposed)
 
@@ -74,6 +74,6 @@ The constructed Y is indecomposable, as required by Observation 17 of Cichoń–
 
 ## 8. Scope and verification
 
-The formal target in Topology by Example, `LewisEpsilonPremapCharacterizesPseudoArc`, quantifies over metrizable topological targets rather than explicit metrics. Classically this is equivalent by choosing a compatible metric; formal integration must implement that bridge and the fact that the pseudo-arc admits no embedded nondegenerate interval. The local `Counterexample` definition is not a proof of the existence theorem. A full Lean certificate must prove `CichonR45.counterexample : CichonR45.Counterexample`, then the negation of the exact upstream declaration, without extra hypotheses or new axioms.
+The formal target in Topology by Example, `LewisEpsilonPremapCharacterizesPseudoArc`, quantifies over metrizable topological targets rather than explicit metrics. Classically this is equivalent by choosing a compatible metric; formal integration must implement that bridge and the fact that the pseudo-arc admits no embedded nondegenerate interval. The local `Counterexample` definition is not a proof of the existence theorem. The first obligation, `CichonR45.counterexample : CichonR45.Counterexample`, and all six further core release-gate declarations have now passed Lean, using only the standard axioms (see CERTIFICATION_R53.md). The exact upstream declaration remains a separate integration obligation.
 
 The construction is related to projective Fraïssé methods, but it does not apply the all-surjections Fraïssé theorem for the pseudo-arc: the split maps have an additional right-inverse restriction essential to the embedded arc. Prior work and priority require independent literature review. See PUBLICATION_AUDIT_R51.md for the bibliographic audit, related work, and unresolved validation obligations. The upstream adapter is a separate integration draft because the toolchains differ. No submission or claim of priority has been made.

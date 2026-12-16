@@ -9,7 +9,7 @@ The original problem's coauthor is especially suitable for statement and priorit
 
 ## Release and publication status
 
-The proof code and exact adapter at commit 5dc5746284f6e0abe646635104f0415d24b917cd are the certification target. Core Actions run 49749664164; upstream run 49749664125. Both were running when checked in this iteration. No green conclusion has been observed. This docs-only commit deliberately skips redundant CI so that those checks can continue without restart.
+The proof code and exact adapter at commit 5dc5746284f6e0abe646635104f0415d24b917cd are the certification target. Core Actions run 49749664164; upstream run 49749664125. Core run 22 has completed successfully, with all seven kernel audits passed. The first upstream run failed on a subtype inference error in the newer Mathlib, and a port-only patch has been prepared. See CERTIFICATION_R53.md.
 
 MANUSCRIPT_R56.md now follows the actual inductive normalization and Tietze repair in Lean and adds an independent indecomposability check. A four-page LaTeX/PDF rendition of the same proof was compiled locally and visually inspected. It is not a machine-check certificate. The LaTeX source and PDF are provided separately in the conversation.
 

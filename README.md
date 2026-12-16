@@ -2,7 +2,7 @@
 
 Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski Problem 16 and Lewis Question 13.
 
-**Status:** Not yet certified as a complete solution. The most recent completed core run (17) confirmed the universal inverse-system construction, scalar normalization on an interval, the Tietze repair and exact coordinate transport, but stopped in Scalar.lean. Run 20 checks a patch using the explicit countable-product metric and compact uniform-continuity API. Check the actual latest Actions result, not this status note.
+**Status:** The complete core proof and all seven release-gate declarations passed Lean 4.34.1, [Actions run 22](https://github.com/Fonterwastaken/cichon-epsilon-premap/actions/runs/49749664164). See [CERTIFICATION_R53.md](CERTIFICATION_R53.md) for the exact revision and log evidence. The separate integration with the literal upstream declaration (Lean 4.37 RC) and independent mathematical/priority review remain pending.
 
 ## Manuscript and verification
 - [Review manuscript](MANUSCRIPT_R51.md) — full classical candidate proof and bounded Tietze variant.
@@ -15,7 +15,7 @@ Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski
 ## R56 manuscript and review preparation
 - [Revised manuscript](MANUSCRIPT_R56.md) — inductive normalization, Tietze repair and direct indecomposability check.
 - [Review targets and release requirements](REVIEW_TARGETS_R56.md).
-- Certification remains on the same R52 proof code; this documentation-only update does not restart queued/running proof jobs.
+- The R52 proof code is now certified at the pinned 4.34.1 toolchain. The separate upstream adapter is being ported without changing the certified core code.
 
 ## R52 review and exact statement checks
 - [Adversarial review record](REVIEW_R52.md) — proof obligations and external falsification prompts.
