@@ -5,7 +5,6 @@ namespace CichonR45
 open Set TopologicalSpace
 
 noncomputable instance (S : System I) : MetricSpace S.Limit :=
-  letI : MetrizableSpace S.Limit := metrizableSpace_of_t3_secondCountable S.Limit
   metrizableSpaceMetric S.Limit
 
 def System.realCoord (S : System I) (n : ℕ) (x : S.Limit) : ℝ := x.val n

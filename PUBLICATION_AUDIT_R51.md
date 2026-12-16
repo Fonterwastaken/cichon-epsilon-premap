@@ -11,7 +11,7 @@ Status: candidate proof; full core Lean compilation and upstream adapter not yet
 ## Related work and novelty
 
 - R. Irwin and S. Solecki, *Projective Fraïssé limits and the pseudo-arc*, Transactions of the American Mathematical Society 358 (2006), 3077–3096. Their approximation theorem for maps from the pseudo-arc is a natural methodological antecedent. The candidate uses only split continuous interval maps and retains an embedded interval; their pseudo-arc theorem does not by itself give this counterexample.
-- W. Kubiś et al., *Hereditarily indecomposable continua as generic mathematical structures*, https://doi.org/10.1007/s00029-025-01119-5. This is relevant to inverse Fraïssé sequences in topological categories. The countable split-map submonoid and exact factorization argument should be compared carefully with this framework.
+- A. Bartoš and W. Kubiś, *Hereditarily indecomposable continua as generic mathematical structures*, https://doi.org/10.1007/s00029-025-01119-5. This is relevant to inverse Fraïssé sequences in topological categories. The countable split-map submonoid and exact factorization argument should be compared carefully with this framework.
 - J. A. Toledo, *Small compact actions on chainable continua*, Canadian Journal of Mathematics 38 (1986), 563–575, DOI 10.4153/CJM-1986-028-8. An earlier construction already provides an indecomposable chainable continuum containing arcs and supporting small periodic homeomorphisms. That fact is not the same as the universal precomposition property studied here.
 - The upstream catalogue still exposes the Lewis statement as an open problem declaration; that is not proof of global novelty or of its unresolved status in all literature.
 
