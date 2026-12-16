@@ -62,7 +62,8 @@ theorem normalize_arc (r : C(I,ℝ)) (hnc : ∃ x y, r x ≠ r y)
   have hi : Continuous incl := continuous_subtype_val.subtype_mk _
   have hii : Function.Injective incl := by
     intro t u he
-    exact Subtype.ext (congrArg Subtype.val he)
+    apply Subtype.ext
+    exact congrArg (fun z : I => (z : ℝ)) he
   let e : C(I,I) := ⟨incl ∘ E.symm,hi.comp E.symm.continuous⟩
   refine ⟨⟨H,hH⟩,e,hii.comp E.symm.injective,hbH,?_⟩
   intro t
