@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\I}{[0,1]}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\id}{\operatorname{id}}
+\title{A Split-Interval Inverse Limit with the $\varepsilon$-Premap Property}
+\author{Research draft for independent review}
+\date{16 December 2026 --- R56 core-verified review version}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a construction of a nondegenerate metric continuum containing an arc for which every continuous surjection onto a nondegenerate metric continuum can be made an arbitrarily small-fibre map by precomposition with a self-homeomorphism. The construction uses a countable dense amalgamating monoid of split interval maps and a scalar normalization lemma valid for arbitrary continuous nonconstant interval functions. The result gives negative answers to Lewis's Question 13 (2007) and the nondegenerate-image interpretation of Problem 16 of Cicho\'n, Krupski and Omiljanowski (2008). The complete core theorem has been machine-checked in Lean 4.34.1; independent peer review and the separate upstream-library integration remain pending.
+\end{abstract}
+\noindent\textbf{Keywords.} Continuum theory, pseudo-arc, inverse limits, small fibres, split maps, projective amalgamation.
+
+\section{Statement}
+A continuum means a nonempty compact connected metric space. For continua $Y,X$, write $Y\preceq X$ when for every $\varepsilon>0$ there is a continuous surjection $f:Y\to X$ with $\sup_{z\in X}\diam f^{-1}(z)<\varepsilon$. The relevant questions appear in \cite{lewis07,cichon,lewis16}. Only nondegenerate images are considered: a constant image cannot satisfy the small-fibre premise for a nondegenerate domain.
+\begin{theorem}\label{main}
+There exists a nondegenerate continuum $Y$ containing an embedded copy of $\I$ such that, for every continuous surjection $q:Y\to X$ onto a nondegenerate metric continuum and every $\varepsilon>0$, there is $h\in\Homeo(Y)$ with
+\[
+ \sup_{z\in X}\diam (q\circ h)^{-1}(z)<\varepsilon.
+\]
+In particular $Y\preceq X$ for every nondegenerate continuous image $X$ of $Y$, but $Y$ is not homeomorphic to the pseudo-arc.
+\end{theorem}
+We use a projective back-and-forth construction related to \cite{irwin,bartos}. Unlike the category of all interval surjections, our maps have continuous sections. This restriction is essential to preserving arcs.
+
+\section{Amalgamation and the inverse sequence}
+Put $I=\I$. Let $S\subset C(I,I)$ consist of continuous maps $f$ for which some continuous $s_f:I\to I$ satisfies $fs_f=\id_I$, with composition written in functional order. Such maps are surjective; their sections are embeddings. The class $S$ contains the identity and is closed under composition.
+\begin{lemma}\label{amalg}
+For all $f,g\in S$ there exist $u,v\in S$ with $fu=gv$.
+\end{lemma}
+\begin{proof}
+In the closed fibre product $M=\{(x,y):f(x)=g(y)\}$ consider the paths $A(t)=(t,s_g(f(t)))$ and $B(t)=(s_f(g(t)),t)$. They meet at $A(s_f(0))=B(s_g(0))$. Concatenate on the four equal time intervals the paths $A$ from $0$ to $1$, $A$ from $1$ to $s_f(0)$, $B$ from $s_g(0)$ to $0$, and $B$ from $0$ to $1$, using affine changes of parameter. The resulting path $\gamma:I\to M$ is continuous, including when a middle segment is constant. Its coordinate maps $u,v$ satisfy $fu=gv$. Moreover $u(t/4)=t$ and $v((3+t)/4)=t$, so both belong to $S$.
+\end{proof}
+The uniform metric on $C(I,I)$ is separable (piecewise linear maps with rational data are dense), hence its topology and the subspace topology of $S$ are second countable. Choose a countable dense subset $D\subseteq S$. Starting from $D\cup\{\id_I\}$, repeatedly adjoin all pairwise compositions and, for each pair, the two selected witnesses of Lemma~\ref{amalg}. The union $C$ of these countable stages is countable, uniformly dense in $S$, closed under composition, and has amalgamation within $C$.
+
+Enumerate $C$ by a surjection $e:\mathbb N\to C$. At stage $n$, use the pair $(i,k)$ whose standard pairing index is $n$, so $i\le n$. For the already defined bonds let $B_i^n=b_i\cdots b_{n-1}$, with $B_n^n=\id$. Apply Lemma~\ref{amalg} inside $C$ to obtain $B_i^n u=e(k)v$, and set $b_n=u$. The resulting sequence satisfies
+\begin{equation}\label{extension}
+\forall i\ \forall f\in C\ \exists j>i\ \exists v\in C:\qquad B_i^j=fv.
+\end{equation}
+
+\section{Geometry and transport}
+Let $Y=\varprojlim(I,b_n)$ with projections $\pi_n$. It is a closed subspace of the compact metrizable countable product, with metric $d(x,y)=\sum_{n\ge0}2^{-n-1}|x_n-y_n|$. Fix one section $s_n$ of each $b_n$ for the rest of the proof. Define $\sigma_m:I\to Y$ by $\pi_i\sigma_m=B_i^m$ for $i\le m$ and $\pi_i\sigma_m=s_{i-1}\cdots s_m$ for $i>m$. These compatible coordinate formulas are continuous and $\pi_m\sigma_m=\id$. Thus $\sigma_m$ embeds an arc, and every projection is onto. For $l\le m$ the fixed choices give
+\begin{equation}\label{sections}
+\sigma_m\pi_m\sigma_l=\sigma_l,\qquad d(y,\sigma_m\pi_m(y))\le 2^{-m-1}.
+\end{equation}
+The second assertion follows because the points agree through coordinate $m$. The arcs $\sigma_m(I)$ form an increasing sequence with dense union. Their union is connected and its closure is $Y$, proving connectedness and nondegeneracy. Also for every $\varepsilon>0$ there exist $N$ and $\delta>0$ such that
+\begin{equation}\label{control}
+|\pi_N(x)-\pi_N(y)|<\delta\ \Longrightarrow\ d(x,y)<\varepsilon/2.
+\end{equation}
+Indeed, choose a small product-metric tail and use uniform continuity of the finitely many $B_i^N$ for the other coordinates. In particular $Y$ is arc-like.
+\begin{lemma}\label{transport}
+For $N,m\in\mathbb N$ and $p\in C$ there is $h\in\Homeo(Y)$ satisfying $p\pi_m h=\pi_N$.
+\end{lemma}
+\begin{proof}
+By \eqref{extension} choose $n_0>N$ and $v_0\in C$ with $B_N^{n_0}=pv_0$. Put $m_0=m$. Recursively use \eqref{extension} at $m_j$ for $v_j$ and at $n_j$ for $w_j$, obtaining strictly increasing index sequences and
+\[
+ B_{m_j}^{m_{j+1}}=v_j w_j,\qquad B_{n_j}^{n_{j+1}}=w_j v_{j+1}.
+\]
+Prescribe $\pi_{m_j}h=v_j\pi_{n_j}$ and $\pi_{n_j}k=w_j\pi_{m_{j+1}}$. The identities show adjacent compatibility, hence compatibility throughout each cofinal subsequence. To recover an omitted coordinate $i$, apply $B_i^r$ to any prescribed coordinate $r\ge i$; the result is independent of the choice of $r$. Each coordinate is continuous. The two displayed identities imply $hk=kh=\id_Y$ on the respective cofinal coordinates, which separate points. Therefore $h$ is a homeomorphism and $p\pi_m h=pv_0\pi_{n_0}=\pi_N$.
+\end{proof}
+
+\section{Normalization on an arc}
+\begin{lemma}\label{normal}
+If $r:I\to\mathbb R$ is continuous and nonconstant, then for every $\eta>0$ there are a continuous $H:\mathbb R\to I$ and an embedding $e:I\to I$ such that $|H(r(e(t)))-t|<\eta$ for all $t\in I$.
+\end{lemma}
+\begin{proof}
+Choose two ordered parameter points with unequal values. If necessary replace $r$ by $-r$ (and at the end replace $H(z)$ by $H(-z)$). There is then an interval with final value greater than initial value. Let $a$ be the last minimizer of $r$ on this interval, and $b$ its final point. Then $a<b$ and $r(t)>r(a)$ for $a<t\le b$.
+
+Write $R_{u,v}(z)=\max(0,\min(1,(z-u)/(v-u)))$ for $u<v$. We prove by induction on $n\ge0$ that for every $c\in(a,b]$ there are continuous nondecreasing $H_n,L_n:\mathbb R\to[0,n]$ with $H_n(r(a))=L_n(a)=0$, with both $H_n(r(t))$ and $L_n(t)$ equal to $n$ on $[c,b]$, and with $|H_n(r(t))-L_n(t)|\le1$ on $[a,b]$. For $n=0$ use zero functions. For the successor, the minimum of $r$ on $[c,b]$ is strictly greater than $r(a)$. Choose $\alpha<\beta$ strictly between them. By continuity at $a$ choose $u\in(a,c)$ such that $r(t)\le\alpha$ on $[a,u]$. Apply the induction hypothesis with cutoff $u$ and add $R_{\alpha,\beta}$ to $H_n$ and $R_{u,c}$ to $L_n$. On $[a,u]$ the two new summands vanish; on $[u,b]$ the old sums are both $n$. Thus the error stays at most one, and saturation on $[c,b]$ is immediate. This proves the induction.
+
+Choose $n\ge1$ with $2/(n+1)<\eta$ and take $c=b$. Set
+\[
+ H=H_n/n,\qquad L=(L_n+R_{a,b})/(n+1).
+\]
+The function $L$ is strictly increasing on $[a,b]$, with endpoint values $0,1$. Moreover
+\[
+ (n+1)(H(r(t))-L(t))=
+ H_n(r(t))-L_n(t)+H(r(t))-R_{a,b}(t),
+\]
+so the absolute difference is at most $2/(n+1)$. The restriction of $L$ to $[a,b]$ is a homeomorphism onto $I$. Let $e$ be its inverse, viewed as an embedding into $I$. The desired estimate follows. No monotone subinterval of $r$ was assumed.
+\end{proof}
+
+\section{Scalar approximation on the limit}
+\begin{lemma}\label{scalar}
+For every continuous nonconstant $F:Y\to\mathbb R$ and $\eta>0$ there are $m\in\mathbb N$, $p\in C$ and continuous $H:\mathbb R\to I$ with
+\[
+ \sup_{y\in Y}|H(F(y))-p(\pi_m(y))|<\eta.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{sections} and uniform continuity, $F\sigma_l\pi_l\to F$ uniformly. Thus for some $l$ the function $r=F\sigma_l$ is nonconstant. Apply Lemma~\ref{normal} with tolerance $\eta/4$ to find $H,e$. Fix $H$ before choosing a larger coordinate. Uniform continuity of $HF$ gives $m\ge l$ with $\|HF-HF\sigma_m\pi_m\|_\infty<\eta/4$.
+
+Put $c=HF\sigma_m:I\to I$ and $j=\pi_m\sigma_l e:I\to I$. Since $B_l^m j=e$, the map $j$ is an embedding. By \eqref{sections}, $cj=Hre$, so $|c(j(t))-t|<\eta/4$. On the closed set $j(I)$ define $D(j(t))=t-c(j(t))$. This is continuous and bounded in absolute value by $\eta/4$. By the bounded Tietze extension theorem, extend it continuously to $I$ with the same bound. Define $g(z)=\max(0,\min(1,c(z)+D(z)))$. Clamping cannot increase distance to a point of $I$, so $\|g-c\|_\infty\le\eta/4$; and $gj=\id_I$, i.e., $g\in S$. By density choose $p\in C$ with $\|p-g\|_\infty<\eta/4$. The sum of the three errors is at most $3\eta/4<\eta$, as required.
+\end{proof}
+
+\section{Conclusion and consistency check}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any continuous surjection $q:Y\to X$ with $X$ nondegenerate, choose distinct $a,b\in X$. The scalar $F(y)=d_X(q(y),a)$ is continuous and nonconstant. Fix $\varepsilon>0$ and choose $N,\delta$ using \eqref{control}. Lemma~\ref{scalar} with $\eta=\delta/3$ gives $H,m,p$, and Lemma~\ref{transport} gives $h$ with $p\pi_m h=\pi_N$. Thus for all $y\in Y$,
+\[
+ |H(F(h(y)))-\pi_N(y)|<\delta/3.
+\]
+If $q(h(x))=q(h(y))$, the two scalar values coincide, and $|\pi_N(x)-\pi_N(y)|<2\delta/3$. By \eqref{control}, $d(x,y)<\varepsilon/2$. Consequently all fibre diameters are at most $\varepsilon/2$, and their supremum is strictly less than $\varepsilon$. The map $qh$ is continuous and onto. The embedded arc $\sigma_0(I)$ rules out hereditary indecomposability, hence rules out the pseudo-arc. This proves the assertion.
+\end{proof}
+\begin{remark}[Independent consistency check]
+The constructed $Y$ is indecomposable, as required by Observation 17 of \cite{cichon}. To see this directly, suppose $Y=A\cup B$ with proper subcontinua $A,B$. At some common level $i$ both projected intervals are proper: if all projections of a closed subset are full, compactness and compatibility force the subset to be all of $Y$. Choose missing values $a\notin\pi_i(A)$, $b\notin\pi_i(B)$, at positive distances from the respective intervals. The full tent map $T(t)=1-|2t-1|$ belongs to $S$. Choose $p\in C$ uniformly closer to $T$ than half the smaller of those distances. By \eqref{extension}, $B_i^j=pv$ for some $j>i$, $v\in C$. The intervals $v\pi_j(A)$ and $v\pi_j(B)$ cover $I$. At least one contains $[0,1/2]$ or $[1/2,1]$, so its image under $T$ is all of $I$. If it is the first interval, its image under $p$ contains a value closer to $a$ than the distance from $a$ to $\pi_i(A)$, a contradiction; the second case uses $b$. Thus no such decomposition exists. This auxiliary argument is not used in Theorem~\ref{main}.
+\end{remark}
+
+\section*{Verification and disclosure}
+The source and Lean development are available at \url{https://github.com/Fonterwastaken/cichon-epsilon-premap}. The complete core proof, including both existence theorems and five statement bridges, passed Lean/Mathlib 4.34.1 at revision \texttt{5dc5746} (\href{https://github.com/Fonterwastaken/cichon-epsilon-premap/actions/runs/49749664164}{CI run 22}). The kernel axiom reports contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The separate adapter to the exact upstream declaration and independent priority assessment remain pending. The auxiliary indecomposability check is a classical argument, not a separately certified lemma. It makes no claim about the stationary Knaster bucket-handle. The argument, manuscript, and formalization were developed with extensive assistance from ChatGPT. Human authorship, responsibility for the final mathematical content, and disclosure must be confirmed before submission. No referee endorsement is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{cichon} D. Cicho\'n, P. Krupski and K. Omiljanowski, Monotone maps, the likeness relation and G-structures, \emph{Topology Appl.} 155 (2008), 2031--2040. doi:10.1016/j.topol.2007.04.018.
+\bibitem{lewis07} W. Lewis, Indecomposable continua, in E. Pearl (ed.), \emph{Open Problems in Topology II}, Elsevier, 2007, 303--317, Question 13.
+\bibitem{lewis16} W. Lewis, Characterizations of the pseudo-arc, \emph{Topology Proc.} 48 (2016), 49--63, Possible Characterization 7.
+\bibitem{irwin} T. Irwin and S. Solecki, Projective Fra\"iss\'e limits and the pseudo-arc, \emph{Trans. Amer. Math. Soc.} 358 (2006), 3077--3096. doi:10.1090/S0002-9947-06-03928-6.
+\bibitem{bartos} A. Barto\v{s} and W. Kubi\'s, Hereditarily indecomposable continua as generic mathematical structures, \emph{Selecta Math. (N.S.)} 32 (2026), article 14. doi:10.1007/s00029-025-01119-5.
+\end{thebibliography}
+\end{document}

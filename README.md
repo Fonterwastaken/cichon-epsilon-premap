@@ -13,6 +13,7 @@ Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski
 - [Upstream adapter](upstream/LewisAdapter.lean) — uncompiled draft targeting the exact Topology by Example declaration; its toolchain differs.
 
 ## R56 manuscript and review preparation
+- [LaTeX source for the core-verified review manuscript](paper/manuscript.tex)
 - [Revised manuscript](MANUSCRIPT_R56.md) — inductive normalization, Tietze repair and direct indecomposability check.
 - [Review targets and release requirements](REVIEW_TARGETS_R56.md).
 - The R52 proof code is now certified at the pinned 4.34.1 toolchain. The separate upstream adapter is being ported without changing the certified core code.
