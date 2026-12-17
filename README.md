@@ -2,7 +2,7 @@
 
 Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski Problem 16 and Lewis Question 13.
 
-**Status:** The complete core proof and all seven release-gate declarations passed Lean 4.34.1, [Actions run 22](https://github.com/Fonterwastaken/cichon-epsilon-premap/actions/runs/49749664164). See [CERTIFICATION_R53.md](CERTIFICATION_R53.md) for the exact revision and log evidence. The separate integration with the literal upstream declaration (Lean 4.37 RC) and independent mathematical/priority review remain pending.
+**Status (R57):** The core proof and both exact-statement checks passed. See [R57 certification](CERTIFICATION_R57.md) for the pinned proof revision, both CI runs, and the distinction between the literal upstream Lewis statement and the strict-diameter formulation of Cichoń–Krupski–Omiljanowski Problem 16. Independent mathematical and priority review remain open.
 
 ## Manuscript and verification
 - [Review manuscript](MANUSCRIPT_R51.md) — full classical candidate proof and bounded Tietze variant.
@@ -10,13 +10,13 @@ Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski
 - [Formal proof](Cichon/Final.lean) — intended unconditional existence result.
 - [Consequences](Cichon/Consequences.lean) — likeness and non-nesting.
 - [Publication bridge](Cichon/PublicationBridge.lean) — metric/topological target and diameter conversions.
-- [Upstream adapter](upstream/LewisAdapter.lean) — uncompiled draft targeting the exact Topology by Example declaration; its toolchain differs.
+- [Upstream adapter](upstream/LewisAdapter.lean) — verified against the pinned Topology by Example declaration, in its separate toolchain.
 
 ## R56 manuscript and review preparation
 - [LaTeX source for the core-verified review manuscript](paper/manuscript.tex)
 - [Revised manuscript](MANUSCRIPT_R56.md) — inductive normalization, Tietze repair and direct indecomposability check.
 - [Review targets and release requirements](REVIEW_TARGETS_R56.md).
-- The R52 proof code is now certified at the pinned 4.34.1 toolchain. The separate upstream adapter is being ported without changing the certified core code.
+- The R52 proof code is now certified at the pinned 4.34.1 toolchain. R57 completes the separate upstream adapter; the earlier R53 result is retained as historical evidence.
 
 ## R52 review and exact statement checks
 - [Adversarial review record](REVIEW_R52.md) — proof obligations and external falsification prompts.
