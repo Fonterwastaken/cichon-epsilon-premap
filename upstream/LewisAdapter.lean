@@ -1,14 +1,10 @@
-module
-
-public import TopologyByExample.OpenProblems.Opit2Ch18To37
-public import Cichon.PublicationBridge
+import TopologyByExample.OpenProblems.Opit2Ch18To37
+import Cichon.PublicationBridge
 
 /-!
 Direct bridge to the actual upstream problem, pinned by upstream/UPSTREAM.md.
 This is checked separately from the Lean 4.34.1 core.
 -/
-@[expose] public section
-
 open TopologyByExample
 open TopologyByExample.OpenProblems
 
