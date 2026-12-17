@@ -39,7 +39,7 @@ theorem System.uniform_section (S : System I) [CompactSpace S.Limit]
   have hd := hN (S.section s hs m (x.val m)) x (by rw [he,sub_self,abs_zero]; exact hr)
   simpa only [Real.dist_eq] using hU hd
 
-def realFamily (C : Submonoid (SplitMap I)) : Set (ℝ → ℝ) :=
+noncomputable def realFamily (C : Submonoid (SplitMap I)) : Set (ℝ → ℝ) :=
   range (fun p : C => fun t : ℝ => (evalMap C p (clampI t) : ℝ))
 
 theorem scalar_approximation (S : System I) [CompactSpace S.Limit]
