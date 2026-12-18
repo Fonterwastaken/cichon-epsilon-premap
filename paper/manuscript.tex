@@ -13,11 +13,11 @@
 \newcommand{\id}{\operatorname{id}}
 \title{A Split-Interval Inverse Limit with the $\varepsilon$-Premap Property}
 \author{Research draft for independent review}
-\date{16 December 2026 --- R56 core-verified review version}
+\date{18 December 2026 --- R58 review version}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a construction of a nondegenerate metric continuum containing an arc for which every continuous surjection onto a nondegenerate metric continuum can be made an arbitrarily small-fibre map by precomposition with a self-homeomorphism. The construction uses a countable dense amalgamating monoid of split interval maps and a scalar normalization lemma valid for arbitrary continuous nonconstant interval functions. The result gives negative answers to Lewis's Question 13 (2007) and the nondegenerate-image interpretation of Problem 16 of Cicho\'n, Krupski and Omiljanowski (2008). The complete core theorem has been machine-checked in Lean 4.34.1; independent peer review and the separate upstream-library integration remain pending.
+We give a construction of a nondegenerate metric continuum containing an arc for which every continuous surjection onto a nondegenerate metric continuum can be made an arbitrarily small-fibre map by precomposition with a self-homeomorphism. The construction uses a countable dense amalgamating monoid of split interval maps and a scalar normalization lemma valid for arbitrary continuous nonconstant interval functions. The result gives negative answers to Lewis's Question 13 (2007) and the nondegenerate-image interpretation of Problem 16 of Cicho\'n, Krupski and Omiljanowski (2008). The complete core theorem has been machine-checked in Lean 4.34.1; a separate integration checked the exact upstream Lewis statement. Independent mathematical and priority review remain pending.
 \end{abstract}
 \noindent\textbf{Keywords.} Continuum theory, pseudo-arc, inverse limits, small fibres, split maps, projective amalgamation.
 
@@ -115,7 +115,7 @@ The constructed $Y$ is indecomposable, as required by Observation 17 of \cite{ci
 \end{remark}
 
 \section*{Verification and disclosure}
-The source and Lean development are available at \url{https://github.com/Fonterwastaken/cichon-epsilon-premap}. The complete core proof, including both existence theorems and five statement bridges, passed Lean/Mathlib 4.34.1 at revision \texttt{5dc5746} (\href{https://github.com/Fonterwastaken/cichon-epsilon-premap/actions/runs/49749664164}{CI run 22}). The kernel axiom reports contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The separate adapter to the exact upstream declaration and independent priority assessment remain pending. The auxiliary indecomposability check is a classical argument, not a separately certified lemma. It makes no claim about the stationary Knaster bucket-handle. The argument, manuscript, and formalization were developed with extensive assistance from ChatGPT. Human authorship, responsibility for the final mathematical content, and disclosure must be confirmed before submission. No referee endorsement is asserted.
+The source and Lean development are available at \url{https://github.com/Fonterwastaken/cichon-epsilon-premap}. The complete core proof, including both existence theorems and five statement bridges, passed Lean/Mathlib 4.34.1 at revision \texttt{2b0ff86} (\href{https://github.com/Fonterwastaken/cichon-epsilon-premap/actions/runs/50184074163}{core CI}). The kernel axiom reports contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The separate adapter checked the exact upstream Lewis declaration and the strict-diameter rendering of Problem~16 using Lean 4.37.0-rc1 (\href{https://github.com/Fonterwastaken/cichon-epsilon-premap/actions/runs/50184074282}{exact-statement CI}). Independent priority assessment remains pending. The auxiliary indecomposability check is a classical argument, not a separately certified lemma. It makes no claim about the stationary Knaster bucket-handle. The argument, manuscript, and formalization were developed with extensive assistance from ChatGPT. Human authorship, responsibility for the final mathematical content, and disclosure must be confirmed before submission. No referee endorsement is asserted.
 
 \begin{thebibliography}{9}
 \bibitem{cichon} D. Cicho\'n, P. Krupski and K. Omiljanowski, Monotone maps, the likeness relation and G-structures, \emph{Topology Appl.} 155 (2008), 2031--2040. doi:10.1016/j.topol.2007.04.018.
