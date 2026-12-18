@@ -8,6 +8,7 @@ There exists a nondegenerate compact connected metric space `Y` containing an em
 
 - **Lewis, Question 13 (2007):** the upstream Lean declaration is negated directly using its own pseudo-arc. This is stronger than merely producing some other small-fibre map onto each image.
 - **Cichoń–Krupski–Omiljanowski, Problem 16 (2008), p. 2036:** take the surjection `q∘h` as the witness to likeness. Problem 16 says “each continuous image”; Fact 15 immediately before it explicitly restricts to nondegenerate images. This qualification is essential: a singleton target has a fibre of diameter `diam(Y)`. See [the original paper](https://doi.org/10.1016/j.topol.2007.04.018).
+- [Lewis's 2016 survey, p. 59](https://topology.nipissingu.ca/tp/reprints/v48/tp48004.pdf#page=12) restates the weaker question as Possible Characterization 7 and explicitly excludes singleton targets. Do not confuse this with its Characterization 15, which asks for uniform approximation between two maps.
 - No claim is made that this particular continuum is the Knaster bucket-handle mentioned in the footnote.
 
 ### A scope check: no common homeomorphism for even two fixed maps
