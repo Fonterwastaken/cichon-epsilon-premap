@@ -4,6 +4,8 @@ Research draft on a candidate counterexample to Cichoń–Krupski–Omiljanowski
 
 **Status (R57):** The core proof and both exact-statement checks passed. See [R57 certification](CERTIFICATION_R57.md) for the pinned proof revision, both CI runs, and the distinction between the literal upstream Lewis statement and the strict-diameter formulation of Cichoń–Krupski–Omiljanowski Problem 16. Independent mathematical and priority review remain open.
 
+For a clean, pinned replay and the key mathematical review questions, start with the [R58 review packet](REVIEW_R58.md).
+
 ## Manuscript and verification
 - [Review manuscript](MANUSCRIPT_R51.md) — full classical candidate proof and bounded Tietze variant.
 - [Statement and literature audit](PUBLICATION_AUDIT_R51.md) — original questions, related literature, limitations.
