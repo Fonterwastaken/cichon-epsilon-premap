@@ -4,7 +4,7 @@ Start with [the proof](MANUSCRIPT_R56.md), then reproduce the exact revision bel
 
 ## What the proof says
 
-There exists a nondegenerate compact connected metric space (Y) containing an embedded arc such that, for every continuous surjection (q:Y\to X) onto a nondegenerate metrizable continuum and every `ε > 0`, there is a homeomorphism `h:Y→Y` with `sup_z diam((q∘h)⁻¹(z)) < ε`. The pseudo-arc contains no such arc.
+There exists a nondegenerate compact connected metric space `Y` containing an embedded arc such that, for every continuous surjection `q:Y→X` onto a nondegenerate metrizable continuum and every `ε > 0`, there is a homeomorphism `h:Y→Y` with `sup_z diam((q∘h)⁻¹(z)) < ε`. The pseudo-arc contains no such arc.
 
 - **Lewis, Question 13 (2007):** the upstream Lean declaration is negated directly using its own pseudo-arc. This is stronger than merely producing some other small-fibre map onto each image.
 - **Cichoń–Krupski–Omiljanowski, Problem 16 (2008), p. 2036:** take the surjection `q∘h` as the witness to likeness. Problem 16 says “each continuous image”; Fact 15 immediately before it explicitly restricts to nondegenerate images. This qualification is essential: a singleton target has a fibre of diameter `diam(Y)`. See [the original paper](https://doi.org/10.1016/j.topol.2007.04.018).
