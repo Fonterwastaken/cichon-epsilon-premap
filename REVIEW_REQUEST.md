@@ -1,5 +1,7 @@
 # Suggested request for independent mathematical review (not sent)
 
+> Historical planning note. Its pending Lean status and draft wording are superseded by the [R58 review packet](REVIEW_R58.md) and [successful R57 CI](CERTIFICATION_R57.md). External review, priority, and submission remain pending.
+
 Subject: Request for critical review of a candidate counterexample to the epsilon-premap characterization of the pseudo-arc
 
 Dear colleague,
