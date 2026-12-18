@@ -1,5 +1,7 @@
 # R56 independent review and publication preparation
 
+> Historical planning note. Its pending Lean status and draft wording are superseded by the [R58 review packet](REVIEW_R58.md) and [successful R57 CI](CERTIFICATION_R57.md). External review, priority, and submission remain pending.
+
 ## Suggested reviewers (no response or endorsement obtained)
 
 - Paweł Krupski — coauthor of the original 2008 question; institutional contact pawel.krupski@pwr.edu.pl, https://prac.im.pwr.edu.pl/~krupski/. Ask specifically whether the result matches Problem 16 and whether an earlier solution exists.
