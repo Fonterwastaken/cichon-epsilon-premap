@@ -34,3 +34,7 @@ python3 tests/verify_pl.py
 bash scripts/check_release.sh
 ```
 The release script checks both unconditional existence results and publication bridge dependencies against the standard kernel axiom allowlist. It must not be bypassed. The code and manuscript still need independent mathematical review and priority verification. AI assistance was used extensively to develop the argument and Lean code; the human author must review and confirm authorship/disclosure before submission.
+
+## Licensing
+
+Original project software and verification code: [Apache-2.0](LICENSE). Original project-authored research text, diagrams, and documentation for which the project controls rights: [CC BY 4.0](CONTENT-LICENSE.md). Third-party works and imported material retain their own licenses and attribution; see [NOTICE](NOTICE). Licensing is not independent validation or a publication-status change.
